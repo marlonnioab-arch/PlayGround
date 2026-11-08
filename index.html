@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <title>NEON//GAMBIT — Ajedrez de frontera</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Gambit inicio"><span class="brand-mark">N<span>✦</span></span><span class="brand-name">NEON<span>//</span>GAMBIT</span></a>
+      <div class="top-meta"><span class="live-dot"></span> MODO LOCAL <i></i> PROTOCOLO 04.27</div>
+      <button class="icon-button" id="sound-toggle" aria-label="Activar o desactivar sonido" title="Sonido">♫</button>
+    </header>
+
+    <main class="game-layout">
+      <section class="play-area" aria-label="Partida de ajedrez">
+        <div class="section-heading"><div><p class="eyebrow">PARTIDA CLASIFICADA · SIN CONEXIÓN</p><h1>La última <em>jugada</em></h1></div><div class="match-code"><span>SECTOR</span><strong>NEO-TK<span>09</span></strong></div></div>
+        <div class="player-card opponent" id="opponent-card">
+          <div class="avatar avatar-opponent">K</div><div class="player-info"><div class="player-name">KIRA <span>●</span></div><div class="player-sub">IA DE LA RESISTENCIA <b>· NIVEL 01</b></div></div>
+          <div class="player-resource"><span class="resource-label">CARGA</span><div class="charge-pips" id="black-charge"></div></div>
+          <div class="captured" id="black-captured" aria-label="Piezas negras capturadas"></div>
+        </div>
+        <div class="board-frame">
+          <div class="board-coords files-top" aria-hidden="true"><span> a </span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+          <div class="board-row">
+            <div class="board-coords ranks" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+            <div class="board" id="board" role="grid" aria-label="Tablero de ajedrez"></div>
+            <div class="board-coords ranks right-ranks" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+          </div>
+          <div class="board-coords files-bottom" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+          <div class="board-glow"></div>
+        </div>
+        <div class="player-card you" id="player-card">
+          <div class="avatar avatar-you">Y</div><div class="player-info"><div class="player-name">TÚ <span>◆</span></div><div class="player-sub">OPERADOR INDEPENDIENTE <b>· BLANCAS</b></div></div>
+          <div class="player-resource"><span class="resource-label">CARGA</span><div class="charge-pips" id="white-charge"></div></div>
+          <div class="captured" id="white-captured" aria-label="Piezas blancas capturadas"></div>
+        </div>
+        <div class="mobile-actions"><button class="secondary-button" id="undo-mobile">↶ <span>Deshacer</span></button><button class="phase-button" id="phase-mobile">⌁ <span>Desfase</span></button></div>
+      </section>
+
+      <aside class="command-panel">
+        <div class="panel-top"><div><span class="panel-kicker">ESTADO DEL SISTEMA</span><div class="turn-title" id="turn-title">TU TURNO</div></div><span class="turn-badge" id="turn-badge">01</span></div>
+        <div class="status-message" id="status-message"><span class="status-icon">◈</span><span>Despliega tus piezas. El tablero es tuyo.</span></div>
+        <div class="divider"></div>
+        <section class="ability-section">
+          <div class="section-label"><span>HABILIDAD DE COMBATE</span><span class="limited-tag">1× POR PARTIDA</span></div>
+          <button class="ability-card" id="phase-button">
+            <span class="ability-icon">⌁</span><span class="ability-copy"><strong>DESFASE</strong><small>Reubica una unidad hasta 2 casillas.<br>Solo espacios vacíos · cuesta 3 de carga.</small></span><span class="ability-cost"><b>3</b><small>CHG</small></span>
+          </button>
+          <div class="ability-hint" id="ability-hint">La carga aumenta al inicio de cada turno.</div>
+        </section>
+        <section class="moves-section"><div class="section-label"><span>REGISTRO DE MOVIMIENTOS</span><span class="move-count" id="move-count">00</span></div><div class="move-list" id="move-list"><div class="empty-log"><span>⌘</span><br>Esperando primera jugada...</div></div></section>
+        <div class="panel-footer"><button class="secondary-button" id="undo-button">↶ <span>Deshacer</span></button><button class="new-game-button" id="new-game">NUEVA PARTIDA <span>↗</span></button></div>
+      </aside>
+    </main>
+
+    <footer class="footnote"><span>NEON//GAMBIT <b>v1.0</b></span><span>EL CÓDIGO ES LEY. <i>HASTA QUE NO LO SEA.</i></span><span>♟ <b>AJEDREZ DE FRONTERA</b></span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="promotion-backdrop" id="promotion-dialog" hidden><div class="promotion-panel"><span class="eyebrow">ACTUALIZACIÓN DISPONIBLE</span><h2>Elige tu <em>evolución</em></h2><p>Tu peón ha alcanzado la última fila.</p><div class="promotion-options" id="promotion-options"></div></div></div>
+  <div class="confirm-backdrop" id="confirm-dialog" hidden><div class="confirm-panel"><span class="eyebrow">NUEVO PROTOCOLO</span><h2>¿Reiniciar <em>partida?</em></h2><p>El progreso actual se perderá.</p><div><button class="secondary-button" id="cancel-new">VOLVER</button><button class="new-game-button" id="confirm-new">REINICIAR ↗</button></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
